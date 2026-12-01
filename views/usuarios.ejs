@@ -165,69 +165,10 @@
 
                 </table>
 
-            </div>
-            
+            </div> 
+         </div>
 
-            
-        </div>
-
-        <!-- DETALLE DE USUARIO -->
-
-        <% usuarios.forEach(function(usuario) { %>
-
-            <div class="modal fade"
-                id="detalle<%= usuario.id %>"
-                tabindex="-1">
-
-                <div class="modal-dialog modal-dialog-centered">
-
-                    <div class="modal-content">
-
-                        <div class="modal-header bg-dark text-white">
-
-                            <h5 class="modal-title">
-                                Detalle del usuario
-                            </h5>
-
-                            <button type="button"
-                                class="btn-close btn-close-white"
-                                data-bs-dismiss="modal">
-                            </button>
-
-                        </div>
-
-                        <div class="modal-body">
-
-                            <p><b>ID:</b> <%= usuario.id %></p>
-
-                            <p><b>Nombres:</b> <%= usuario.nombres %></p>
-
-                            <p><b>Dirección:</b> <%= usuario.direction %></p>
-
-                            <p><b>Correo:</b> <%= usuario.correo %></p>
-
-                            <p><b>Comentario:</b> <%= usuario.comentario %></p>
-
-                        </div>
-
-                        <div class="modal-footer">
-
-                            <button type="button"
-                                class="btn btn-secondary"
-                                data-bs-dismiss="modal">
-                                Cerrar
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        <% }); %>
-
+        
         <footer>
             <!-- place footer here -->
         </footer>
