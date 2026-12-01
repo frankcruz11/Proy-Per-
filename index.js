@@ -14,13 +14,12 @@ app.set("views", __dirname + "/views");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
 
-// CONEXION MYSQL LOCAL Y RAILWAY
 let conexion=mysql.createConnection({
-    host: process.env.MYSQLHOST || "localhost",
-    port: process.env.MYSQLPORT || 3306,
-    database: process.env.MYSQLDATABASE || "bdAcademia",
-    user: process.env.MYSQLUSER || "root",
-    password: process.env.MYSQLPASSWORD || ""
+     host: process.env.MYSQLHOST,
+    port: process.env.MYSQLPORT,
+    database: process.env.MYSQLDATABASE,
+    user: process.env.MYSQLUSER,
+    password: process.env.MYSQLPASSWORD
 });
 
 conexion.connect(function(error){
