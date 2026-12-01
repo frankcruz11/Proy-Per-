@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <title>Editar usuario</title>
+
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+
+        <!-- botonera -->
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="/img/logo.png" alt="" width="80px">
+                </a>
+            </div>
+        </nav>
+
+
+
+        <header>
+            <h2 class="text-center">EDITAR USUARIO</h2>
+        </header>
+
+        <form action="/actualizar/<%= usuario.id %>" method="post">
+            <main class="my-5">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="nombres"
+                                placeholder="Coloca tus Nombres"
+                                value="<%= usuario.nombres %>"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="direction"
+                                placeholder="Coloca tu Dirección"
+                                value="<%= usuario.direction %>"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="email"
+                                name="correo"
+                                placeholder="Coloca tu Correo Electrónico"
+                                value="<%= usuario.correo %>"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="comentario"
+                                placeholder="Coloca tu Comentario"
+                                value="<%= usuario.comentario %>"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+            <main>
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-6">
+                            <button type="submit"
+                                class="form-control bg-dark text-white">
+                                GUARDAR CAMBIOS
+                            </button>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <a href="/usuarios"
+                                class="btn form-control bg-primary text-white">
+                                CANCELAR
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+        </form>
+
+        <footer>
+            <!-- place footer here -->
+        </footer>
+
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>

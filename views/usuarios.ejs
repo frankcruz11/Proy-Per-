@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <title>Academia Perú</title>
+
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+
+        <!-- botonera -->
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="/img/logo.png" alt="" width="80px">
+                </a>
+                <a href="/" class="btn btn-outline-light">Inicio</a>           
+            </div>
+        </nav>
+
+
+
+        <header>
+            
+            <h2 class="text-center my-2">REGISTRAR USUARIO</h2>
+        </header>
+
+        <form action="/valores" method="post">
+            <main class="my-5">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="nombres"
+                                placeholder="Coloca tus Nombres"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="direction"
+                                placeholder="Coloca tu Dirección"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="email"
+                                name="correo"
+                                placeholder="Coloca tu Correo Electrónico"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                        <div class="col-lg-3">
+                            <input type="text"
+                                name="comentario"
+                                placeholder="Coloca tu Comentario"
+                                required
+                                class="form-control"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+            <main>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-2"></div>
+
+                        <div class="col-lg-3">
+                            <button type="submit"
+                                class="form-control bg-dark text-white">
+                                AGREGAR USUARIO
+                            </button>
+                        </div>
+                        <div class="col-lg-2"></div>
+
+                        <div class="col-lg-3">
+                            <button type="reset"
+                                class="form-control bg-primary text-white">
+                                LIMPIAR
+                            </button>
+                        </div>
+                        <div class="col-lg-2"></div>
+
+                    </div>
+                </div>
+            </main>
+        </form>
+
+        <div class="container my-5">     
+                <table class="table my-2">
+                    <thead class="table-primary">
+                        <tr>
+                            <td>ID</td>
+                            <td>Nombres</td>
+                            <td>Dirección</td>
+                            <td>Correo</td>
+                            <td>Comentario</td>
+                            <td>Acciones</td>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+
+                        <% usuarios.forEach(function(usuario) { %>
+
+                        <tr>
+                            <td><%= usuario.id %></td>
+                            <td><%= usuario.nombres %></td>
+                            <td><%= usuario.direction %></td>
+                            <td><%= usuario.correo %></td>
+                            <td><%= usuario.comentario %></td>
+
+                            <td>
+
+                                <button type="button"
+                                    class="btn btn-info btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#detalle<%= usuario.id %>">
+                                    Detalle
+                                </button>
+
+                                <a href="/editar/<%= usuario.id %>"
+                                    class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <form action="/eliminar/<%= usuario.id %>"
+                                    method="post"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('¿Deseas eliminar este usuario?')">
+
+                                    <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            </td>
+                        </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+            
+
+            
+        </div>
+
+        <!-- DETALLE DE USUARIO -->
+
+        <% usuarios.forEach(function(usuario) { %>
+
+            <div class="modal fade"
+                id="detalle<%= usuario.id %>"
+                tabindex="-1">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header bg-dark text-white">
+
+                            <h5 class="modal-title">
+                                Detalle del usuario
+                            </h5>
+
+                            <button type="button"
+                                class="btn-close btn-close-white"
+                                data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <p><b>ID:</b> <%= usuario.id %></p>
+
+                            <p><b>Nombres:</b> <%= usuario.nombres %></p>
+
+                            <p><b>Dirección:</b> <%= usuario.direction %></p>
+
+                            <p><b>Correo:</b> <%= usuario.correo %></p>
+
+                            <p><b>Comentario:</b> <%= usuario.comentario %></p>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                                Cerrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }); %>
+
+        <footer>
+            <!-- place footer here -->
+        </footer>
+
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+
+    </body>
+</html>
