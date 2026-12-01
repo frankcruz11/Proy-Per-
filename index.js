@@ -14,20 +14,25 @@ app.set("views", __dirname + "/views");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
 
-let conexion=mysql.createConnection({
-     host: process.env.MYSQLHOST,
+let conexion = mysql.createPool({
+    host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
     database: process.env.MYSQLDATABASE,
     user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
+    password: process.env.MYSQLPASSWORD,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+    enableKeepAlive: true
 });
 
-conexion.connect(function(error){
+conexion.getConnection(function(error, connection){
     if(error){
         console.error(error.message);
         return;
     }
     console.log("Base de datos conectada");
+    connection.release();
 });
 
 // MOSTRAR PAGINA PRINCIPAL
